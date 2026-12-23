@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>DUH Multimarcas | ERP v11</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-card">
+      <img src="assets/logo.png" alt="DUH Multimarcas" class="login-logo">
+      <span class="eyebrow">GESTÃO INTELIGENTE</span>
+      <h1>Bem-vindo de volta.</h1>
+      <p>Acesse o painel de gestão da DUH Multimarcas.</p>
+      <form id="loginForm">
+        <label>E-mail<input id="loginEmail" type="email" placeholder="seu@email.com" required></label>
+        <label>Senha<input id="loginPassword" type="password" placeholder="Sua senha" required minlength="6"></label>
+        <button class="btn primary full" type="submit">Entrar no sistema <span>→</span></button>
+        <button type="button" class="btn secondary full" id="forgotBtn">Esqueci minha senha</button>
+        <p id="loginError" class="form-error"></p>
+      </form>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <img src="assets/logo.png" alt="DUH Multimarcas">
+        <div><strong>DUH</strong><span>MULTIMARCAS</span></div>
+      </div>
+      <div class="workspace-label">MENU PRINCIPAL <span class="version-label">ERP v11.0</span></div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> Visão geral</button>
+        <button class="nav-item" data-page="pdv"><span class="nav-icon">▣</span> PDV</button>
+        <button class="nav-item" data-page="caixa"><span class="nav-icon">▥</span> Caixa</button>
+        <button class="nav-item" data-page="sales"><span class="nav-icon">↗</span> Vendas</button>
+        <button class="nav-item" data-page="products"><span class="nav-icon">◇</span> Produtos</button>
+        <button class="nav-item" data-page="customers"><span class="nav-icon">♙</span> Clientes</button>
+        <button class="nav-item" data-page="finance"><span class="nav-icon">＄</span> Financeiro</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▤</span> Relatórios</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-page="config"><span class="nav-icon">⚙</span> Configurações</button>
+        <button id="logoutBtn" class="logout">↪ <span>Sair da conta</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="mobileMenu" class="mobile-menu">☰</button>
+        <div class="breadcrumb">DUH Multimarcas <span>/</span> <b id="pageCrumb">Visão geral</b></div>
+        <div class="global-search-wrap"><span aria-hidden="true">⌕</span><input id="globalSearch" type="search" placeholder="Buscar produtos, clientes e vendas (Ctrl + K)" autocomplete="off" aria-label="Busca geral"><div id="globalSearchResults" class="global-search-results hidden" role="listbox"></div></div>
+        <div class="top-actions"><span class="today" id="todayLabel"></span><div class="avatar" id="userAvatar">D</div></div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading"><div><span class="eyebrow">PAINEL DE CONTROLE</span><h1>Visão geral</h1><p>Acompanhe os principais números da sua loja.</p></div><button class="btn primary" data-open="saleModal">＋ Nova venda</button></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>Vendas registradas</span><span class="stat-icon">↗</span></div><strong id="statSales">0</strong><small>Total de vendas cadastradas</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Faturamento</span><span class="stat-icon">＄</span></div><strong id="statRevenue">R$ 0,00</strong><small>Valor total das vendas</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Produtos no catálogo</span><span class="stat-icon">◇</span></div><strong id="statProducts">0</strong><small>Itens cadastrados</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Clientes</span><span class="stat-icon">♙</span></div><strong id="statCustomers">0</strong><small>Base de clientes</small></article>
+        </div>
+        <div class="stats-grid" id="monthStats"></div><p id="costWarning"></p>
+        <div class="panel"><div class="panel-heading"><div><h2>Mais vendidos no mês</h2><p id="stockValue"></p></div></div><div id="topProducts"></div></div>
+        <div class="dashboard-grid">
+          <article class="panel"><div class="panel-heading"><div><h2>Vendas recentes</h2><p>Movimentações mais recentes</p></div><button class="text-btn" data-goto="sales">Ver todas →</button></div><div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>DATA</th><th>VALOR</th><th>STATUS</th></tr></thead><tbody id="recentSales"><tr><td colspan="4" class="empty">Nenhuma venda registrada.</td></tr></tbody></table></div></article>
+          <article class="panel"><div class="panel-heading"><div><h2>Estoque baixo</h2><p>Produtos que merecem atenção</p></div></div><div id="lowStockList" class="low-stock-list"><div class="empty">Tudo certo por aqui.</div></div></article>
+        </div>
+        <div class="welcome-strip"><div><span class="eyebrow">ESTILO • QUALIDADE • ATITUDE</span><h2>Uma gestão à altura da sua marca.</h2><p>Organize sua operação em um só lugar.</p></div><div class="strip-mark">DUH<span>✦</span></div></div>
+      </section>
+
+      <section class="page" id="page-pdv">
+        <div class="panel hidden" id="pdvClosed">Caixa fechado. <button type="button" class="btn secondary" data-goto="caixa">Abrir caixa</button></div>
+        <div class="pdv">
+          <div class="panel"><input class="search" id="pdvSearch" placeholder="Buscar ou bipar o código (F2)" aria-label="Buscar produto" autocomplete="off"><div id="pdvProducts" class="pdv-grid"></div></div>
+          <aside class="panel pdv-sale">
+            <h2>Venda atual</h2>
+            <div id="pdvCart"></div>
+            <label>Cliente<select id="pdvCustomer"></select></label>
+            <label>Desconto (R$)<input id="pdvDiscount" type="number" min="0" step="0.01"></label>
+            <p class="pay-title">Como o cliente vai pagar?</p>
+            <div class="pay-mode"><button type="button" data-split="0" class="active">Uma forma</button><button type="button" data-split="1">Duas formas</button></div>
+            <input type="checkbox" id="pdvSplit" hidden>
+            <div class="pay-part"><label><span id="pdvMethodLabel">Forma de pagamento</span><select id="pdvPayment"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito</option><option>Fiado</option></select></label><label class="split-only hidden">Valor desta parte (R$)<input id="pdvFirstAmount" type="number" min="0.01" step="0.01" placeholder="Ex.: 30,00"></label></div>
+            <div class="pay-part split-only hidden"><label>2ª forma de pagamento<select id="pdvSecond"><option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option></select></label><p>Valor restante: <strong id="pdvRest"></strong></p></div>
+            <div id="pdvCashBox"><label>Dinheiro entregue pelo cliente (para o troco)<input id="pdvReceived" type="number" min="0" step="0.01"></label></div>
+            <div class="pdv-line"><span>Subtotal</span><span id="pdvSubtotal"></span></div>
+            <div class="pdv-line total"><span>Total</span><strong id="pdvTotal"></strong></div>
+            <div id="pdvChange" aria-live="polite"></div>
+            <button type="button" class="btn primary full" id="pdvFinish">Finalizar venda (F4)</button>
+            <button type="button" class="btn secondary full" id="pdvClear">Cancelar venda</button>
+            <button type="button" class="btn secondary full hidden" id="pdvPrint">Imprimir último cupom</button>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-caixa">
+        <div class="page-heading"><div><h1>Caixa</h1><p>Abertura, movimentos e fechamento.</p></div></div>
+        <div class="panel cash" id="cashOpenBox"><form id="openForm" class="cash-fields"><label>Fundo de troco (R$)<input name="float" type="number" min="0" step="0.01" required></label><button class="btn primary">Abrir caixa</button></form></div>
+        <div class="panel cash hidden" id="cashRunning"><h2>Caixa aberto</h2><div id="cashSummary"></div>
+          <h2>Sangria e suprimento</h2><form id="moveForm" class="cash-fields"><label>Tipo<select name="type"><option>Sangria</option><option>Suprimento</option></select></label><label>Valor (R$)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Motivo<input name="reason" required></label><button class="btn secondary" id="moveSubmit">Registrar</button><button type="button" class="btn secondary hidden" id="moveCancel">Cancelar edição</button></form><div id="cashMoves"></div>
+          <h2>Fechamento</h2><form id="closeForm" class="cash-fields"><label>Dinheiro contado na gaveta (R$)<input name="counted" type="number" min="0" step="0.01" required></label><button class="btn primary">Fechar caixa</button></form></div>
+        <div class="panel"><h2>Caixas anteriores</h2><div class="table-wrap"><table><thead><tr><th>ABERTURA</th><th>FECHAMENTO</th><th>ESPERADO</th><th>CONTADO</th><th>DIFERENÇA</th><th>AÇÕES</th></tr></thead><tbody id="cashHistory"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-config"><div class="page-heading"><div><h1>Configurações</h1><p>Loja, perfil e segurança.</p></div></div><div class="pay-mode tabs"><button type="button" data-tab-btn="loja" data-admin>Loja e vendas</button><button type="button" data-tab-btn="perfil">Meu perfil</button><button type="button" data-tab-btn="seguranca">Segurança</button><button type="button" data-tab-btn="equipe" data-admin>Equipe</button><button type="button" data-tab-btn="dados" data-admin>Backup</button></div><div class="panel config" data-admin data-tab="dados"><h2>Backup dos dados</h2><p>Baixe uma cópia de produtos, clientes, vendas, saídas e caixas.</p><button type="button" class="btn primary" id="backupBtn">Baixar backup</button></div><div class="panel config" data-admin data-tab="equipe"><h2>Equipe e perfis</h2><div id="teamList"></div><form id="teamForm" class="cash-fields"><label>Nome<input name="name" required></label><label>E-mail<input name="email" type="email" required></label><label>Senha provisória<input name="password" type="password" minlength="6" required></label><label>Perfil<select name="role"><option value="colaborador">Colaborador</option><option value="admin">Administrador</option></select></label><button class="btn primary">Criar perfil</button></form></div><div class="config-grid"><form class="panel config" id="storeForm" data-tab="loja" data-admin><h2>Dados da loja</h2><label>Nome<input name="name" required></label><label>CNPJ/CPF<input name="document" ></label><label>Telefone<input name="phone" ></label><label>Endereço<input name="address" ></label><label>Mensagem no cupom<input name="message" ></label><h2>Vendas e cupom</h2><label>Pagamento padrão no PDV<select name="payment"><option value="Dinheiro">Dinheiro</option><option value="Pix">Pix</option><option value="Débito">Débito</option><option value="Crédito">Crédito</option></select></label><label>Largura da impressora<select name="width"><option value="80">80 mm</option><option value="58">58 mm</option></select></label><label>Imprimir cupom ao finalizar<select name="autoPrint"><option value="não">Não</option><option value="sim">Sim</option></select></label><label>Desconto máximo do colaborador (%)<input name="maxDiscount" type="number" min="0" max="100" placeholder="Sem limite"></label><label>Estoque mínimo padrão<input name="minStock" type="number" min="0"></label><button class="btn primary">Salvar loja</button></form><form class="panel config" id="profileForm" data-tab="perfil"><h2>Meu perfil</h2><label>Seu nome<input name="name" required></label><p>E-mail: <b id="currentEmail"></b></p><button class="btn primary">Salvar perfil</button></form><form class="panel config" id="passwordForm" data-tab="seguranca"><h2>Alterar senha</h2><label>Senha atual<input name="current" type="password" required minlength="6"></label><label>Nova senha<input name="next" type="password" required minlength="6"></label><label>Confirmar nova senha<input name="confirm" type="password" required minlength="6"></label><button class="btn primary">Alterar senha</button></form><form class="panel config" id="emailForm" data-tab="seguranca" data-admin><h2>Alterar e-mail de acesso</h2><label>Novo e-mail<input name="email" type="email" required></label><label>Senha atual<input name="password" type="password" required minlength="6"></label><button class="btn primary">Enviar confirmação</button></form></div></section>
+
+      <section class="page" id="page-products">
+        <div class="page-heading"><div><span class="eyebrow">CATÁLOGO</span><h1>Produtos</h1><p>Gerencie peças, preços e disponibilidade.</p></div><div class="heading-actions"><button class="btn secondary" id="exportProductsCsv" type="button">↓ Exportar CSV</button><button class="btn primary" data-open="productModal">＋ Novo produto</button></div></div>
+        <div class="panel"><div class="toolbar"><input class="search" id="productSearch" placeholder="Buscar produto ou categoria..."><span class="result-count" id="productCount">0 produtos</span></div><div class="table-wrap"><table><thead><tr><th>PRODUTO</th><th>CATEGORIA</th><th>CUSTO</th><th>PREÇO</th><th>MARGEM</th><th>ESTOQUE</th><th>AÇÕES</th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-customers">
+        <div class="page-heading"><div><span class="eyebrow">RELACIONAMENTO</span><h1>Clientes</h1><p>Cuide da sua carteira e do relacionamento com seus clientes.</p></div><div class="heading-actions"><button class="btn secondary" id="exportCustomersCsv" type="button">↓ Exportar CSV</button><button class="btn primary" data-open="customerModal">＋ Novo cliente</button></div></div>
+        <div class="panel"><div class="toolbar"><input class="search" id="customerSearch" placeholder="Buscar cliente..."><span class="result-count" id="customerCount">0 clientes</span></div><div class="table-wrap"><table><thead><tr><th>NOME</th><th>TELEFONE</th><th>E-MAIL</th><th>CADASTRO</th><th>AÇÕES</th></tr></thead><tbody id="customersTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-sales">
+        <div class="page-heading"><div><span class="eyebrow">COMERCIAL</span><h1>Vendas</h1><p>Registre e acompanhe as vendas realizadas.</p></div><button class="btn primary" data-open="saleModal">＋ Nova venda</button></div>
+        <div class="panel"><div class="toolbar"><input class="search" id="saleSearch" placeholder="Buscar por cliente..."><span class="result-count" id="saleCount">0 vendas</span></div><div class="table-wrap"><table><thead><tr><th>CLIENTE</th><th>DATA</th><th>DESCRIÇÃO</th><th>VALOR</th><th>STATUS</th><th>AÇÕES</th></tr></thead><tbody id="salesTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-finance">
+        <div class="page-heading"><div><span class="eyebrow">CONTROLE FINANCEIRO</span><h1>Financeiro</h1><p>Resumo de entradas registradas no sistema.</p></div><button class="btn primary" data-open="saleModal">＋ Registrar entrada</button></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Entradas recebidas</span></div><strong id="financeIn"></strong><small>Todo o período</small></article><article class="stat-card"><div class="stat-top"><span>Saídas</span></div><strong id="financeOut"></strong><small>Todo o período</small></article><article class="stat-card"><div class="stat-top"><span>Saldo</span></div><strong id="financeBalance"></strong><small>Todo o período</small></article></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Saídas</h2><p>Despesas e compras da loja</p></div><button type="button" class="btn primary" data-open="expenseModal">＋ Nova saída</button></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>DESCRIÇÃO</th><th>CATEGORIA</th><th>PAGAMENTO</th><th>VALOR</th><th>AÇÕES</th></tr></thead><tbody id="expenseTable"></tbody></table></div></div>
+        <div class="panel"><div class="panel-heading"><div><h2>Movimentações</h2><p>Histórico de vendas</p></div></div><div class="table-wrap"><table><thead><tr><th>DATA</th><th>DESCRIÇÃO</th><th>CLIENTE</th><th>VALOR</th><th>STATUS</th></tr></thead><tbody id="financeTable"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-heading"><div><span class="eyebrow">DESEMPENHO</span><h1>Relatórios</h1><p>Indicadores consolidados da operação.</p></div><button class="btn secondary" id="exportCsv">↓ Exportar vendas CSV</button></div>
+        <div class="stats-grid"><article class="stat-card"><div class="stat-top"><span>Ticket médio</span><span class="stat-icon">◈</span></div><strong id="averageTicket">R$ 0,00</strong><small>Faturamento dividido por vendas</small></article><article class="stat-card"><div class="stat-top"><span>Itens em estoque</span><span class="stat-icon">◇</span></div><strong id="stockTotal">0</strong><small>Quantidade total cadastrada</small></article><article class="stat-card"><div class="stat-top"><span>Estoque crítico</span><span class="stat-icon">!</span></div><strong id="criticalStock">0</strong><small>Produtos com 5 unidades ou menos</small></article><article class="stat-card"><div class="stat-top"><span>Clientes ativos</span><span class="stat-icon">♙</span></div><strong id="activeCustomers">0</strong><small>Clientes cadastrados</small></article></div>
+        <div class="panel report-note"><h2>Sobre os relatórios</h2><p>Os indicadores são calculados com base nos registros atuais do Firebase. Para uma análise contábil completa, inclua posteriormente despesas, custos, formas de pagamento, devoluções e conciliação bancária.</p></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="productModal"><form class="modal" id="productForm"><div class="modal-heading"><div><span class="eyebrow">CATÁLOGO</span><h2>Novo produto</h2></div><button type="button" class="close-modal">×</button></div><label>Nome do produto<input name="name" required placeholder="Ex.: Camisa básica"></label><div class="form-row"><label>Categoria<input name="category" required placeholder="Ex.: Camisetas"></label><label>Preço (R$)<input name="price" type="number" min="0" step="0.01" required></label></div><label>Código de barras (opcional)<input name="code"></label><div class="form-row"><label>Preço de custo (R$)<input name="cost" type="number" min="0" step="0.01" required></label><label>Estoque mínimo<input name="min" type="number" min="0" step="1" value="5"></label></div><label>Quantidade em estoque<input name="stock" type="number" min="0" step="1" required value="0"></label><button class="btn primary full" type="submit">Salvar produto</button></form></div>
+  <div class="modal-backdrop" id="customerModal"><form class="modal" id="customerForm"><div class="modal-heading"><div><span class="eyebrow">RELACIONAMENTO</span><h2>Novo cliente</h2></div><button type="button" class="close-modal">×</button></div><label>Nome completo<input name="name" required></label><div class="form-row"><label>Telefone<input name="phone" placeholder="(00) 00000-0000"></label><label>E-mail<input name="email" type="email"></label></div><button class="btn primary full" type="submit">Salvar cliente</button></form></div>
+  <div class="modal-backdrop" id="saleModal"><form class="modal" id="saleForm"><div class="modal-heading"><div><span class="eyebrow">COMERCIAL</span><h2>Registrar venda</h2></div><button type="button" class="close-modal">×</button></div><label>Cliente<select name="customerId" id="saleCustomer" required></select></label><label>Descrição<input name="description" required placeholder="Ex.: 2 camisetas + 1 calça"></label><div class="form-row"><label>Valor total (R$)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Pagamento<select name="payment"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito</option></select></label><label>Status<select name="status"><option value="Concluída">Concluída</option><option value="Pendente">Pendente</option></select></label></div><button class="btn primary full" type="submit">Registrar venda</button></form></div>
+  <div class="modal-backdrop" id="expenseModal"><form class="modal" id="expenseForm"><div class="modal-heading"><h2>Nova saída</h2><button type="button" class="close-modal">×</button></div><label>Descrição<input name="description" required placeholder="Ex.: material de limpeza"></label><div class="form-row"><label>Categoria<select name="category"><option>Insumos</option><option>Material de limpeza</option><option>Compra de mercadoria</option><option>Aluguel</option><option>Água e energia</option><option>Salários</option><option>Outros</option></select></label><label>Pagamento<select name="payment"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito</option></select></label></div><div class="form-row"><label>Valor (R$)<input name="amount" type="number" min="0.01" step="0.01" required></label><label>Data<input name="date" type="date" required></label></div><button class="btn primary full" type="submit">Salvar saída</button></form></div>
+  <div class="modal-backdrop" id="receiveModal"><form class="modal" id="receiveForm"><div class="modal-heading"><h2>Receber fiado</h2><button type="button" class="close-modal">×</button></div><label>Forma de pagamento<select name="payment"><option>Dinheiro</option><option>Pix</option><option>Débito</option><option>Crédito</option></select></label><button class="btn primary full">Confirmar recebimento</button></form></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="receipt"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
